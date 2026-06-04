@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDB.AI + Vector Embeddings | How It Works</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">KDB.AI × Embeddings</div>
+      <a class="navlink" href="#make">How to Make It</a>
+    </nav>
+
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">Vector Search • RAG • Time-Series Context</p>
+        <h1>How KDB helps AI search meaning, not only records</h1>
+        <p class="subtitle">
+          A simple visual explanation of how text, logs, market patterns, or business events
+          become embeddings, get stored in KDB.AI, and are searched for similarity.
+        </p>
+        <div class="hero-actions">
+          <a href="#flow" class="btn primary">See the Flow</a>
+          <a href="#make" class="btn secondary">How to Make It</a>
+        </div>
+      </div>
+      <div class="terminal-card" aria-label="Semantic search example">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <pre><code>User asks:
+"Show me past situations similar to this."
+
+Embedding model converts meaning:
+question → [0.42, 0.18, 0.91, ...]
+
+KDB.AI searches nearest vectors:
+Top matches → context → LLM answer</code></pre>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="idea" class="section">
+      <div class="section-title">
+        <p class="eyebrow">The Core Idea</p>
+        <h2>From exact search to similarity search</h2>
+      </div>
+      <div class="compare-grid">
+        <article class="card">
+          <h3>Traditional database thinking</h3>
+          <p>Find the exact row where customer ID, order ID, or date matches.</p>
+          <div class="mini-code">WHERE CustomerId = 101</div>
+        </article>
+        <article class="card dark-card">
+          <h3>Vector database thinking</h3>
+          <p>Find records that are close in meaning, behavior, pattern, or context.</p>
+          <div class="mini-code">similarity(query_vector, stored_vectors)</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="flow" class="section alt">
+      <div class="section-title">
+        <p class="eyebrow">How It Works</p>
+        <h2>The complete flow</h2>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <span>1</span>
+          <h3>Collect data</h3>
+          <p>Notes, PDFs, logs, news, tickets, market candles, code, or business events.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step">
+          <span>2</span>
+          <h3>Create embeddings</h3>
+          <p>Convert text or patterns into numerical vectors that represent meaning.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step">
+          <span>3</span>
+          <h3>Store in KDB.AI</h3>
+          <p>Save vector + original text + metadata such as time, category, source.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step">
+          <span>4</span>
+          <h3>Search similar vectors</h3>
+          <p>Ask a question or compare a new event with past similar situations.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-step">
+          <span>5</span>
+          <h3>Use with RAG</h3>
+          <p>Send retrieved context to an LLM to produce a grounded answer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="make" class="section">
+      <div class="section-title">
+        <p class="eyebrow">Build It</p>
+        <h2>Small project architecture</h2>
+      </div>
+
+      <div class="architecture">
+        <div class="layer">
+          <strong>Data Layer</strong>
+          <p>notes.txt, PDF chunks, market windows, log events</p>
+        </div>
+        <div class="layer">
+          <strong>Embedding Layer</strong>
+          <p>Sentence Transformer, OpenAI, Azure OpenAI, or another embedding model</p>
+        </div>
+        <div class="layer highlight">
+          <strong>KDB.AI Vector Store</strong>
+          <p>vector column + metadata + similarity index</p>
+        </div>
+        <div class="layer">
+          <strong>Search / RAG Layer</strong>
+          <p>query embedding → top matches → context → LLM response</p>
+        </div>
+        <div class="layer">
+          <strong>UI Layer</strong>
+          <p>Streamlit, Blazor, React, or simple HTML dashboard</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="section-title">
+        <p class="eyebrow">Pseudo Code</p>
+        <h2>The simplest mental code</h2>
+      </div>
+      <div class="code-grid">
+        <pre><code>documents = load_notes()
+chunks = split_into_chunks(documents)
+
+for chunk in chunks:
+    vector = embedding_model.encode(chunk.text)
+    kdbai.insert({
+        "text": chunk.text,
+        "source": chunk.source,
+        "created_at": chunk.date,
+        "embedding": vector
+    })</code></pre>
+        <pre><code>question = "How does KDB help RAG?"
+query_vector = embedding_model.encode(question)
+
+matches = kdbai.search(
+    vector=query_vector,
+    top_k=5
+)
+
+context = combine(matches)
+answer = llm.ask(question, context)</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <p class="eyebrow">Why KDB Angle Is Interesting</p>
+        <h2>Meaning + time = powerful AI memory</h2>
+      </div>
+      <div class="usecase-grid">
+        <article class="card"><h3>Training Notes</h3><p>Search old learning notes by meaning instead of file name.</p></article>
+        <article class="card"><h3>Trading Patterns</h3><p>Find past market windows similar to today’s movement.</p></article>
+        <article class="card"><h3>Logs & Incidents</h3><p>Compare today’s issue with previous incident patterns.</p></article>
+        <article class="card"><h3>Business Events</h3><p>Retrieve similar customer, sales, or operational situations.</p></article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Learning demo page: KDB.AI + vector embeddings + RAG flow.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
